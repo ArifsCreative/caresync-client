@@ -45,8 +45,8 @@ export function Footer() {
           <div>
             <Logo className="w-fit" />
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              CareSync helps you find and book a specialist. Information on this site, including the AI Health Assistant,
-              does not replace advice from a doctor. In an emergency in Bangladesh, call{" "}
+              CareSync helps you find and book a specialist. Information on this site, including the AI Health
+              Assistant, does not replace advice from a doctor. In an emergency in Bangladesh, call{" "}
               <a href="tel:999" className="font-semibold text-foreground underline underline-offset-2">
                 999
               </a>

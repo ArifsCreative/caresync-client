@@ -20,8 +20,8 @@ export default function HomePage() {
         See the doctor’s day. Take the open slot.
       </h1>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-        CareSync shows when each verified specialist is really free, so you can book an online or in-person visit without
-        calling a clinic.
+        CareSync shows when each verified specialist is really free, so you can book an online or in-person visit
+        without calling a clinic.
       </p>
       <Button asChild size="lg" className="mt-8">
         <Link href="/doctors">Find a specialist</Link>

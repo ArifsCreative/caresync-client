@@ -6,19 +6,22 @@ import { dashboardPaths, type User, type UserRole } from "./user";
 
 const SESSION_COOKIE = "caresync_session";
 
-/** For server components: asks the API who is logged in. Runs once per request. */
-export const getSessionUser = cache(async (): Promise<User | null> => {
+/** For server components: calls the API as the person who is logged in. */
+export async function fetchFromApi<T>(path: string): Promise<T> {
   const session = (await cookies()).get(SESSION_COOKIE);
-  if (!session) return null;
-
-  const response = await fetch(`${getApiOrigin()}/api/auth/session`, {
-    headers: { cookie: `${SESSION_COOKIE}=${session.value}` },
+  const response = await fetch(`${getApiOrigin()}/api${path}`, {
+    headers: session ? { cookie: `${SESSION_COOKIE}=${session.value}` } : undefined,
     cache: "no-store",
   });
   // An outage must not look like a logout, so it goes to the error page instead.
-  if (!response.ok) throw new Error("The CareSync API is not reachable.");
-  const body = (await response.json()) as { data: { user: User | null } };
-  return body.data.user;
+  if (!response.ok) throw new Error(`The CareSync API answered ${response.status} for ${path}.`);
+  return ((await response.json()) as { data: T }).data;
+}
+
+/** Who is logged in, or null. Runs once per request. */
+export const getSessionUser = cache(async (): Promise<User | null> => {
+  if (!(await cookies()).has(SESSION_COOKIE)) return null;
+  return (await fetchFromApi<{ user: User | null }>("/auth/session")).user;
 });
 
 /** Sends visitors to the login page and brings them back afterwards. */

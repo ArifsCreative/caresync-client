@@ -35,10 +35,7 @@ export function DayStrip({ slots, label, from = 9, to = 21, className }: DayStri
         {slots.map((slot, index) => (
           <span
             key={slot.start}
-            className={cn(
-              "absolute inset-y-1.5 rounded-sm",
-              slot.open ? "animate-slot-lit bg-slot" : "bg-booked",
-            )}
+            className={cn("absolute inset-y-1.5 rounded-sm", slot.open ? "animate-slot-lit bg-slot" : "bg-booked")}
             style={{
               left: `calc(${position(slot.start)} + 2px)`,
               width: `calc(${((slot.end - slot.start) / span) * 100}% - 4px)`,

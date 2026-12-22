@@ -6,10 +6,7 @@ export const metadata: Metadata = { title: "Contact" };
 
 export default function ContactPage() {
   return (
-    <PageIntro
-      title="Contact us"
-      description="Send us a question and our support team will reply by email."
-    >
+    <PageIntro title="Contact us" description="Send us a question and our support team will reply by email.">
       <UnderConstruction />
     </PageIntro>
   );
