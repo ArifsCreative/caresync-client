@@ -21,10 +21,11 @@
   --destructive: #b3261e;
   --destructive-foreground: #ffffff;
   --border: #c9d7d1;
-  --input: #8a9b94;
+  --input: #74867f;
   --ring: #00705a;
   --slot: #f7b92e; /* sunflower: open slots only, never text */
   --slot-foreground: #2a1230;
+  --booked: #a9aeb2;
   --radius: 0.5rem;
   color-scheme: light;
 }
@@ -51,6 +52,7 @@
   --ring: #4fd1a8;
   --slot: #ffc94d;
   --slot-foreground: #2a1230;
+  --booked: #594660;
   color-scheme: dark;
 }
 
@@ -76,6 +78,7 @@
   --color-ring: var(--ring);
   --color-slot: var(--slot);
   --color-slot-foreground: var(--slot-foreground);
+  --color-booked: var(--booked);
   --radius-sm: calc(var(--radius) - 0.125rem);
   --radius-md: var(--radius);
   --radius-lg: calc(var(--radius) + 0.25rem);

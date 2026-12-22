@@ -37,7 +37,7 @@ export function DayStrip({ slots, label, from = 9, to = 21, className }: DayStri
             key={slot.start}
             className={cn(
               "absolute inset-y-1.5 rounded-sm",
-              slot.open ? "animate-slot-lit bg-slot" : "bg-foreground/20",
+              slot.open ? "animate-slot-lit bg-slot" : "bg-booked",
             )}
             style={{
               left: `calc(${position(slot.start)} + 2px)`,

@@ -15,9 +15,9 @@ const exampleDay: DaySlot[] = [
 
 export default function HomePage() {
   return (
-    <section className="mx-auto w-full max-w-6xl px-4 py-16 sm:px-6 sm:py-24">
+    <section className="mx-auto w-full max-w-7xl px-4 py-16 sm:px-6 sm:py-24">
       <h1 className="max-w-3xl text-4xl leading-[1.08] font-bold tracking-tight sm:text-6xl">
-        See the doctor&apos;s day. Take the open slot.
+        See the doctor’s day. Take the open slot.
       </h1>
       <p className="mt-6 max-w-xl text-lg text-muted-foreground">
         CareSync shows when each verified specialist is really free, so you can book an online or in-person visit without
@@ -37,7 +37,7 @@ export default function HomePage() {
             <span className="size-3 rounded-[3px] bg-slot" /> Open slot
           </span>
           <span className="flex items-center gap-2">
-            <span className="size-3 rounded-[3px] bg-foreground/20" /> Booked
+            <span className="size-3 rounded-[3px] bg-booked" /> Booked
           </span>
           <span>An example day, 9 am to 9 pm</span>
         </figcaption>
