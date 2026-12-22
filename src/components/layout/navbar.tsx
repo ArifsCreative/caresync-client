@@ -1,7 +1,6 @@
-import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/theme/theme-toggle";
-import { Button } from "@/components/ui/button";
+import { AccountArea } from "./account-area";
 import { MobileMenu } from "./mobile-menu";
 import { DesktopNavLinks } from "./nav-links";
 
@@ -15,12 +14,7 @@ export function Navbar() {
         </nav>
         <div className="flex items-center gap-2">
           <ThemeToggle />
-          <Button asChild variant="ghost" className="hidden sm:inline-flex">
-            <Link href="/login">Login</Link>
-          </Button>
-          <Button asChild className="hidden sm:inline-flex">
-            <Link href="/register">Register</Link>
-          </Button>
+          <AccountArea />
           <MobileMenu className="xl:hidden" />
         </div>
       </div>

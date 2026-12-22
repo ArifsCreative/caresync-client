@@ -4,11 +4,13 @@ import { Menu, X } from "lucide-react";
 import Link from "next/link";
 import { Dialog } from "radix-ui";
 import { useState } from "react";
+import { useAuth } from "@/components/auth/auth-provider";
 import { Button } from "@/components/ui/button";
 import { MobileNavLinks } from "./nav-links";
 
 export function MobileMenu({ className }: { className?: string }) {
   const [open, setOpen] = useState(false);
+  const { user } = useAuth();
   const close = () => setOpen(false);
 
   return (
@@ -35,18 +37,20 @@ export function MobileMenu({ className }: { className?: string }) {
           <nav aria-label="Main">
             <MobileNavLinks onNavigate={close} />
           </nav>
-          <div className="mt-8 grid grid-cols-2 gap-3">
-            <Button asChild variant="outline" size="lg">
-              <Link href="/login" onClick={close}>
-                Login
-              </Link>
-            </Button>
-            <Button asChild size="lg">
-              <Link href="/register" onClick={close}>
-                Register
-              </Link>
-            </Button>
-          </div>
+          {user === null && (
+            <div className="mt-8 grid grid-cols-2 gap-3">
+              <Button asChild variant="outline" size="lg">
+                <Link href="/login" onClick={close}>
+                  Login
+                </Link>
+              </Button>
+              <Button asChild size="lg">
+                <Link href="/register" onClick={close}>
+                  Register
+                </Link>
+              </Button>
+            </div>
+          )}
         </Dialog.Content>
       </Dialog.Portal>
     </Dialog.Root>
