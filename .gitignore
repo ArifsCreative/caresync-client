@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Secrets: only the example file may be committed
+.env
+.env.*
+!.env.example
+
+# Build output
+dist/
+build/
+out/
+.next/
+coverage/
+*.tsbuildinfo
+next-env.d.ts
+
+# Deployment and logs
+.vercel/
+*.log
+
+# Editor and system files
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
