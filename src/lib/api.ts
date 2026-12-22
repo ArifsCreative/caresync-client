@@ -37,8 +37,10 @@ export async function api<T = undefined>(
   }
 
   const body = (await response.json().catch(() => null)) as ApiBody<T> | null;
-  if (!response.ok || !body) {
-    throw new ApiError(body?.message ?? "Something went wrong. Please try again.", response.status, body?.errors);
+  // Our API always answers with JSON, so anything else means the request never reached it.
+  if (!body) {
+    throw new ApiError("The CareSync server is not answering. Please try again in a minute.", response.status);
   }
+  if (!response.ok) throw new ApiError(body.message, response.status, body.errors);
   return { message: body.message, data: body.data as T };
 }
