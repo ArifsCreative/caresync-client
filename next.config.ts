@@ -1,12 +1,5 @@
 import type { NextConfig } from "next";
-
-function getApiOrigin(): string {
-  const origin = process.env.API_ORIGIN;
-  if (origin) return origin.replace(/\/+$/, "");
-  // Without this check, a deployment would build fine and then fail on every request.
-  if (process.env.VERCEL) throw new Error("API_ORIGIN is missing. Add it in the Vercel project settings.");
-  return "http://localhost:5000";
-}
+import { getApiOrigin } from "./src/config/api-origin";
 
 const nextConfig: NextConfig = {
   agentRules: false,
