@@ -86,6 +86,30 @@
   --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
   --animate-slot-lit: slot-lit 420ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
 
+  --animate-rise: rise 600ms cubic-bezier(0.2, 0.8, 0.2, 1) backwards;
+  --animate-day-hand: day-hand 1400ms cubic-bezier(0.4, 0, 0.3, 1) 150ms both;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1rem);
+    }
+  }
+
+  @keyframes day-hand {
+    from {
+      left: 0;
+      opacity: 1;
+    }
+    85% {
+      opacity: 1;
+    }
+    to {
+      left: 100%;
+      opacity: 0;
+    }
+  }
+
   @keyframes slot-lit {
     from {
       background-color: var(--muted);
