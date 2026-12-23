@@ -28,7 +28,7 @@ export interface OwnSlot {
   end: string;
   mode: VisitMode;
   fee: number;
-  status: "open" | "booked";
+  status: "open" | "held" | "booked";
   past: boolean;
 }
 

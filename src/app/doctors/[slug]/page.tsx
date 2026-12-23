@@ -63,7 +63,7 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[slug]"
         <div className="min-w-0 space-y-12">
           <section id="slots" className="scroll-mt-24">
             <h2 className="mb-4 text-2xl font-semibold">Open slots this week</h2>
-            <WeekBoard week={doctor.week} today={dhakaToday()} />
+            <WeekBoard slug={doctor.slug} week={doctor.week} today={dhakaToday()} />
           </section>
 
           <section>

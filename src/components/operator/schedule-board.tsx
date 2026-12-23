@@ -21,6 +21,7 @@ interface ScheduleBoardProps {
 
 function SlotNote({ slot }: { slot: OwnSlot }) {
   if (slot.status === "booked") return <span className="text-sm font-semibold">Booked</span>;
+  if (slot.status === "held") return <span className="text-sm font-semibold">Being booked</span>;
   return <span className="text-sm text-muted-foreground">Past</span>;
 }
 

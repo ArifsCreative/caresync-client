@@ -1,13 +1,14 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import type { DoctorDay } from "@/lib/doctors";
 import { comingWeek, countOpen, formatDay, formatFee, formatTime, modeLabels } from "@/lib/format";
 import { cn } from "@/lib/utils";
 import { AvailabilityStrip } from "./availability-strip";
 
-/** The doctor's coming week, one strip per day. Choosing a day lists its open times. */
-export function WeekBoard({ week, today }: { week: DoctorDay[]; today: string }) {
+/** The doctor's coming week, one strip per day. Choosing a day lists its open times, and each time leads to the booking page. */
+export function WeekBoard({ slug, week, today }: { slug: string; week: DoctorDay[]; today: string }) {
   const days = comingWeek(today).map((date) => week.find((day) => day.date === date) ?? { date, slots: [] });
   const [selected, setSelected] = useState(() => days.find((day) => countOpen(day) > 0)?.date ?? today);
   const openSlots = days.find(({ date }) => date === selected)?.slots.filter(({ open }) => open) ?? [];
@@ -49,16 +50,24 @@ export function WeekBoard({ week, today }: { week: DoctorDay[]; today: string })
             <h3 className="font-semibold">Open times: {formatDay(selected, today)}</h3>
             <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
               {openSlots.map((slot) => (
-                <li key={slot.id} className="rounded-md border bg-background px-3 py-2">
-                  <p className="font-semibold tabular-nums">{formatTime(slot.start)}</p>
-                  <p className="text-sm text-muted-foreground">
-                    {modeLabels[slot.mode]}, {formatFee(slot.fee)}
-                  </p>
+                <li key={slot.id}>
+                  <Link
+                    href={`/doctors/${slug}/book?slot=${slot.id}`}
+                    className="block rounded-md border border-input bg-background px-3 py-2 hover:border-primary hover:bg-accent"
+                  >
+                    <span className="block font-semibold tabular-nums">
+                      <span className="sr-only">Book </span>
+                      {formatTime(slot.start)}
+                    </span>
+                    <span className="block text-sm text-muted-foreground">
+                      {modeLabels[slot.mode]}, {formatFee(slot.fee)}
+                    </span>
+                  </Link>
                 </li>
               ))}
             </ul>
             <p className="mt-4 text-sm text-muted-foreground">
-              All times are Bangladesh time. Online booking and payment open here soon.
+              Choose a time to book it. All times are Bangladesh time.
             </p>
           </>
         ) : (
