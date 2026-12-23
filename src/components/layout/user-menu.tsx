@@ -24,7 +24,7 @@ export function UserMenu({ user }: { user: User }) {
           <RoleBadge role={user.role} />
         </span>
         <span className="sr-only">Open account menu</span>
-        <ChevronDown className="size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180" />
+        <ChevronDown className="hidden size-4 text-muted-foreground transition-transform group-data-[state=open]:rotate-180 sm:block" />
       </DropdownMenu.Trigger>
       <DropdownMenu.Portal>
         <DropdownMenu.Content
