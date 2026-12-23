@@ -57,7 +57,10 @@ export function Footer() {
           <LinkColumn title="Company" links={companyLinks} />
         </div>
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t pt-6">
-          <p className="text-sm text-muted-foreground">© {new Date().getFullYear()} CareSync. All rights reserved.</p>
+          <div className="text-sm text-muted-foreground">
+            <p>© {new Date().getFullYear()} CareSync. All rights reserved.</p>
+            <p className="mt-1">This is a demo. The doctors, clinics, reviews and figures are sample data.</p>
+          </div>
           <ul className="flex gap-1">
             {socialLinks.map(({ name, href, path }) => (
               <li key={name}>
