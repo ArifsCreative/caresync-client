@@ -1,5 +1,5 @@
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { getApiOrigin } from "@/config/api-origin";
 import { dashboardPaths, type User, type UserRole } from "./user";
@@ -13,6 +13,7 @@ export async function fetchFromApi<T>(path: string): Promise<T> {
     headers: session ? { cookie: `${SESSION_COOKIE}=${session.value}` } : undefined,
     cache: "no-store",
   });
+  if (response.status === 404) notFound();
   // An outage must not look like a logout, so it goes to the error page instead.
   if (!response.ok) throw new Error(`The CareSync API answered ${response.status} for ${path}.`);
   return ((await response.json()) as { data: T }).data;

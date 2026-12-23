@@ -23,14 +23,17 @@ export class ApiError extends Error {
 /** Calls our API from the browser. Throws an ApiError whose message can be shown to the visitor. */
 export async function api<T = undefined>(
   path: string,
-  options: { method?: "GET" | "POST" | "PATCH" | "DELETE"; body?: unknown } = {},
+  options: { method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE"; body?: unknown } = {},
 ): Promise<{ message: string; data: T }> {
+  const { body: content } = options;
+  // A file is sent as it is. Everything else is sent as JSON.
+  const isFile = content instanceof Blob;
   let response: Response;
   try {
     response = await fetch(`/api${path}`, {
       method: options.method ?? "GET",
-      headers: options.body === undefined ? undefined : { "Content-Type": "application/json" },
-      body: options.body === undefined ? undefined : JSON.stringify(options.body),
+      headers: content === undefined ? undefined : { "Content-Type": isFile ? content.type : "application/json" },
+      body: content === undefined || isFile ? content : JSON.stringify(content),
     });
   } catch {
     throw new ApiError("We could not reach CareSync. Please check your internet connection.", 0);

@@ -25,7 +25,7 @@ export function dhakaToday() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Dhaka" }).format(new Date());
 }
 
-function addDays(date: string, days: number) {
+export function addDays(date: string, days: number) {
   const moment = new Date(`${date}T00:00:00Z`);
   moment.setUTCDate(moment.getUTCDate() + days);
   return moment.toISOString().slice(0, 10);
@@ -36,12 +36,29 @@ export function comingWeek(today: string) {
   return Array.from({ length: 7 }, (_, index) => addDays(today, index));
 }
 
+/** "Sat 26 Dec" */
+export function formatDate(date: string) {
+  const parts = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
+  return parts.format(new Date(`${date}T00:00:00Z`)).replace(",", "");
+}
+
 /** "Today", "Tomorrow" or "Sat 26 Dec". */
 export function formatDay(date: string, today: string) {
   if (date === today) return "Today";
   if (date === addDays(today, 1)) return "Tomorrow";
-  const parts = new Intl.DateTimeFormat("en-GB", { weekday: "short", day: "numeric", month: "short", timeZone: "UTC" });
-  return parts.format(new Date(`${date}T00:00:00Z`)).replace(",", "");
+  return formatDate(date);
+}
+
+/** "23 December 2026, 6:05 pm" in Dhaka. */
+export function formatMoment(moment: string) {
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "long",
+    timeStyle: "short",
+    hour12: true,
+    timeZone: "Asia/Dhaka",
+  })
+    .format(new Date(moment))
+    .replace(/(?: at |, )0?(\d)/, ", $1");
 }
 
 export function countOpen(day: DoctorDay) {
