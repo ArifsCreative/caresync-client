@@ -83,6 +83,8 @@ export interface QueueVisit {
 
 export interface QueueVisitDetail extends QueueVisit {
   phone: string;
+  /** What the patient wrote about themselves, such as allergies. */
+  about: string | null;
   record: VisitRecord | null;
   canCheckIn: boolean;
   canMarkMissed: boolean;

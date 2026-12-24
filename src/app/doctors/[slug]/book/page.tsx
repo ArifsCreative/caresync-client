@@ -6,15 +6,16 @@ import { PageIntro } from "@/components/layout/page-intro";
 import { Button } from "@/components/ui/button";
 import { getDoctor } from "@/lib/doctors";
 import { formatFee } from "@/lib/format";
-import { requireUser } from "@/lib/session";
+import { fetchFromApi, requireUser } from "@/lib/session";
+import type { Profile } from "@/lib/support";
 
 export const metadata: Metadata = { title: "Book a visit" };
 
 export default async function BookPage({ params, searchParams }: PageProps<"/doctors/[slug]/book">) {
   const { slug } = await params;
   const { slot: slotId } = await searchParams;
-  const profile = `/doctors/${slug}`;
-  const user = await requireUser(typeof slotId === "string" ? `${profile}/book?slot=${slotId}` : profile);
+  const doctorPage = `/doctors/${slug}`;
+  const user = await requireUser(typeof slotId === "string" ? `${doctorPage}/book?slot=${slotId}` : doctorPage);
 
   if (user.role !== "patient") {
     return (
@@ -23,7 +24,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/doc
         description="You are logged in with a doctor or admin account. Log in with a patient account to book a visit."
       >
         <Button asChild size="lg" variant="outline" className="mt-8">
-          <Link href={profile}>Back to the doctor</Link>
+          <Link href={doctorPage}>Back to the doctor</Link>
         </Button>
       </PageIntro>
     );
@@ -41,7 +42,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/doc
       >
         <div className="mt-8 flex flex-wrap gap-3">
           <Button asChild size="lg">
-            <Link href={`${profile}#slots`}>See other slots</Link>
+            <Link href={`${doctorPage}#slots`}>See other slots</Link>
           </Button>
           <Button asChild size="lg" variant="outline">
             <Link href="/dashboard/patient/appointments">My appointments</Link>
@@ -51,6 +52,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/doc
     );
   }
 
+  const { profile } = await fetchFromApi<{ profile: Profile }>("/profile");
   return (
     <PageIntro title="Book your visit" description="Tell the doctor what to prepare for, then pay to confirm.">
       <div className="mt-10 grid items-start gap-10 lg:grid-cols-[minmax(0,1fr)_24rem]">
@@ -65,7 +67,7 @@ export default async function BookPage({ params, searchParams }: PageProps<"/doc
             fee={slot.fee}
           />
         </div>
-        <BookingForm slotId={slot.id} fee={formatFee(slot.fee)} />
+        <BookingForm slotId={slot.id} fee={formatFee(slot.fee)} phone={profile.phone} />
       </div>
     </PageIntro>
   );

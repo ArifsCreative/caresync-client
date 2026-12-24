@@ -9,7 +9,7 @@ import { TextAreaField } from "@/components/ui/text-area-field";
 import { api, ApiError } from "@/lib/api";
 import { startPayment } from "./start-payment";
 
-export function BookingForm({ slotId, fee }: { slotId: string; fee: string }) {
+export function BookingForm({ slotId, fee, phone }: { slotId: string; fee: string; phone: string }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<ApiError | null>(null);
 
@@ -47,6 +47,7 @@ export function BookingForm({ slotId, fee }: { slotId: string; fee: string }) {
         required
         maxLength={20}
         placeholder="01712345678"
+        defaultValue={phone}
         error={error?.fields.phone}
         hint="The clinic calls this number if anything changes."
       />

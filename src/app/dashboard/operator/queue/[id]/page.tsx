@@ -54,6 +54,12 @@ export default async function PatientVisitPage({ params }: PageProps<"/dashboard
             <h2 className="text-2xl font-semibold">Symptoms</h2>
             <p className="mt-3 max-w-2xl leading-relaxed whitespace-pre-line wrap-anywhere">{visit.symptoms}</p>
           </section>
+          {visit.about && (
+            <section>
+              <h2 className="text-2xl font-semibold">What the patient wants you to know</h2>
+              <p className="mt-3 max-w-2xl leading-relaxed whitespace-pre-line wrap-anywhere">{visit.about}</p>
+            </section>
+          )}
           <section className="max-w-2xl">
             <h2 className="mb-4 text-2xl font-semibold">Prescription and notes</h2>
             {canWrite ? (
