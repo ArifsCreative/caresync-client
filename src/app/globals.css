@@ -3,7 +3,9 @@
 @custom-variant dark (&:is(.dark *));
 
 /* Token names follow shadcn/ui, so its components pick up our colours. */
-:root {
+/* "paper" keeps a receipt or prescription light in dark mode too, so it prints well. */
+:root,
+.paper {
   --background: #eef4f1; /* pale mist */
   --foreground: #2a1230; /* deep aubergine */
   --card: #fbfdfc;
