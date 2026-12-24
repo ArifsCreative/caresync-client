@@ -26,6 +26,9 @@ function describe(outcome: PaymentOutcome, booking: Appointment, checking: boole
       text: "Our team will check it and contact you about the visit or a refund. Please do not pay again.",
     };
   }
+  if (booking.payment?.status === "refunded") {
+    return { title: "Your payment was refunded", text: "The money goes back to the card or wallet you paid with." };
+  }
   if (booking.status === "cancelled") {
     return { title: "This booking has ended", text: "The slot was held for too long without a payment." };
   }

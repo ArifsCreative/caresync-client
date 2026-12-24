@@ -36,7 +36,7 @@ export default async function ReviewDoctorPage({ params }: PageProps<"/dashboard
         href={`/dashboard/admin/doctors?status=${doctor.status}`}
         className="text-sm text-muted-foreground hover:text-foreground hover:underline"
       >
-        Doctor applications
+        Doctors
       </Link>
       <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">{doctor.name}</h1>

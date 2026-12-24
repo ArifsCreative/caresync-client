@@ -1,6 +1,7 @@
 "use client";
 
 import { type FormEvent, useState } from "react";
+import { AccountStatusAction } from "@/components/admin/account-status-action";
 import { FormMessage } from "@/components/auth/form-message";
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
@@ -12,7 +13,7 @@ import { useSubmit } from "@/lib/use-submit";
 export function DecisionPanel({ doctor }: { doctor: ApplicationDetail }) {
   const { submit, pending, message, fields } = useSubmit();
   const [rejecting, setRejecting] = useState(false);
-  const { id, status, submittedAt, verified } = doctor;
+  const { id, name, status, submittedAt, verified, account } = doctor;
 
   const decide = (body: object) =>
     submit(() => api(`/admin/doctors/${id}/decision`, { method: "PATCH", body: { submittedAt, ...body } }));
@@ -25,7 +26,7 @@ export function DecisionPanel({ doctor }: { doctor: ApplicationDetail }) {
 
   return (
     <div className="space-y-3">
-      {status !== "approved" && (
+      {(status === "pending" || status === "rejected") && (
         <Button size="lg" className="w-full" disabled={pending} onClick={() => void decide({ decision: "approve" })}>
           Approve and list
         </Button>
@@ -43,10 +44,17 @@ export function DecisionPanel({ doctor }: { doctor: ApplicationDetail }) {
           {verified ? "Remove verified badge" : "Give verified badge"}
         </Button>
       )}
-      {status !== "rejected" && (
+      {(status === "pending" || status === "approved") && (
         <Button size="lg" variant="outline" className="w-full" disabled={pending} onClick={() => setRejecting(true)}>
           {status === "approved" ? "Remove from the site" : "Reject"}
         </Button>
+      )}
+      {account?.role === "operator" ? (
+        <AccountStatusAction {...account} name={name} className="h-12 w-full text-base" />
+      ) : (
+        <p className="text-sm text-muted-foreground">
+          This account is no longer a doctor&apos;s. Give it the Doctor role under Users to list it again.
+        </p>
       )}
       {message && !rejecting && <FormMessage>{message}</FormMessage>}
 

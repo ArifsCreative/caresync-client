@@ -14,12 +14,15 @@ import { getOwnVisit } from "@/lib/own-visit";
 
 export const metadata: Metadata = { title: "Your visit" };
 
-function explain({ status, canPay, attendance, mode, clinic }: Appointment) {
+function explain({ status, canPay, attendance, mode, clinic, cancelledBy, payment }: Appointment) {
   switch (status) {
     case "pending":
       return canPay ? "Pay to confirm this visit." : "The slot was not paid for in time, so it is open again.";
     case "cancelled":
-      return "This booking was cancelled.";
+      if (cancelledBy !== "admin") return "This booking was cancelled.";
+      return payment?.status === "refunded"
+        ? "CareSync cancelled this visit and sent your money back."
+        : "CareSync had to cancel this visit. Our team is arranging your refund.";
     case "in-progress":
       return "The doctor has started your visit. This page updates by itself.";
     case "completed":

@@ -7,16 +7,17 @@ interface PaginationProps {
   page: number;
   pages: number;
   hrefFor: (page: number) => string;
+  label?: string;
 }
 
-export function Pagination({ page, pages, hrefFor }: PaginationProps) {
+export function Pagination({ page, pages, hrefFor, label = "Pages of doctors" }: PaginationProps) {
   if (pages <= 1) return null;
   const numbers = Array.from({ length: pages }, (_, index) => index + 1).filter(
     (number) => number === 1 || number === pages || Math.abs(number - page) <= 1,
   );
 
   return (
-    <nav aria-label="Pages of doctors" className="mt-8 flex items-center justify-center gap-1">
+    <nav aria-label={label} className="mt-8 flex items-center justify-center gap-1">
       {page > 1 && (
         <Link href={hrefFor(page - 1)} aria-label="Previous page" className={buttonVariants({ variant: "ghost", size: "icon" })}>
           <ChevronLeft aria-hidden="true" />

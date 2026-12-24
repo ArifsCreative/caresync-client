@@ -8,13 +8,14 @@ import { type ApplicationRow, type ApplicationStatus, statusLabels } from "@/lib
 import { fetchFromApi, requireRole } from "@/lib/session";
 import { cn } from "@/lib/utils";
 
-export const metadata: Metadata = { title: "Doctor applications" };
+export const metadata: Metadata = { title: "Doctors" };
 
-const statuses: ApplicationStatus[] = ["pending", "approved", "rejected"];
+const statuses: ApplicationStatus[] = ["pending", "approved", "rejected", "suspended"];
 const emptyText: Record<ApplicationStatus, string> = {
   pending: "Nobody is waiting. New applications appear here.",
   approved: "No doctor is approved yet.",
   rejected: "No application has been rejected.",
+  suspended: "No doctor is suspended.",
 };
 
 interface DoctorList {
@@ -35,15 +36,15 @@ export default async function DoctorApplicationsPage({ searchParams }: PageProps
   const hrefFor = (number: number) => `/dashboard/admin/doctors?status=${status}&page=${number}`;
 
   return (
-    <PageIntro title="Doctor applications" description="Check each licence before patients can book the doctor.">
-      <nav aria-label="Application status" className="mt-10 flex gap-1 border-b">
+    <PageIntro title="Doctors" description="Check each licence before patients can book the doctor.">
+      <nav aria-label="Application status" className="mt-10 flex gap-1 overflow-x-auto border-b">
         {statuses.map((item) => (
           <Link
             key={item}
             href={`/dashboard/admin/doctors?status=${item}`}
             aria-current={item === status ? "page" : undefined}
             className={cn(
-              "-mb-px border-b-2 border-transparent px-3 py-2.5 text-sm font-semibold text-muted-foreground hover:text-foreground",
+              "border-b-2 border-transparent px-3 py-2.5 whitespace-nowrap -outline-offset-2 text-sm font-semibold text-muted-foreground hover:text-foreground",
               item === status && "border-primary text-foreground",
             )}
           >
