@@ -2,7 +2,7 @@ import type { VisitMode } from "./doctors";
 
 export type AppointmentStatus = "pending" | "confirmed" | "in-progress" | "completed" | "cancelled";
 export type Attendance = "arrived" | "missed";
-export type PaymentStatus = "unpaid" | "paid" | "failed" | "cancelled" | "review";
+export type PaymentStatus = "unpaid" | "paid" | "failed" | "cancelled" | "review" | "refunded";
 
 export interface Medicine {
   name: string;
@@ -34,6 +34,7 @@ export interface AppointmentSummary {
   status: AppointmentStatus;
   paymentStatus: "unpaid" | "paid";
   attendance: Attendance | null;
+  cancelledBy: "patient" | "admin" | null;
   /** True while an unpaid booking still keeps its slot. */
   canPay: boolean;
   payUntil: string | null;

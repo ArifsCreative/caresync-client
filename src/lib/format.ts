@@ -47,6 +47,12 @@ export function formatLongDate(date: string) {
   return new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
 }
 
+/** "2026-12" becomes "Dec 2026". */
+export function formatMonth(month: string) {
+  const parts = new Intl.DateTimeFormat("en-GB", { month: "short", year: "numeric", timeZone: "UTC" });
+  return parts.format(new Date(`${month}-01T00:00:00Z`));
+}
+
 /** "Today", "Tomorrow" or "Sat 26 Dec". */
 export function formatDay(date: string, today: string) {
   if (date === today) return "Today";

@@ -1,6 +1,7 @@
 import type { VisitMode } from "./doctors";
+import type { UserRole } from "./user";
 
-export type ApplicationStatus = "pending" | "approved" | "rejected";
+export type ApplicationStatus = "pending" | "approved" | "rejected" | "suspended";
 
 /** A doctor's own profile, as only that doctor sees it. */
 export interface Application {
@@ -55,6 +56,7 @@ export interface ApplicationDetail extends ApplicationRow {
   bio: string;
   rejectionReason: string | null;
   hasLicence: boolean;
+  account: { id: string; role: UserRole; status: "active" | "suspended" } | null;
 }
 
 export const languages = ["Bangla", "English", "Hindi", "Urdu", "Sylheti", "Chittagonian"];
@@ -63,4 +65,5 @@ export const statusLabels: Record<ApplicationStatus, string> = {
   pending: "Waiting",
   approved: "Approved",
   rejected: "Rejected",
+  suspended: "Suspended",
 };

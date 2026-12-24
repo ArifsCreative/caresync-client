@@ -77,6 +77,9 @@ export default async function OperatorDashboardPage() {
           <Link href="/dashboard/operator/schedule">Manage my slots</Link>
         </Button>
         <Button asChild size="lg" variant="outline">
+          <Link href="/dashboard/operator/analytics">Analytics and earnings</Link>
+        </Button>
+        <Button asChild size="lg" variant="outline">
           <Link href={`/doctors/${application.slug}`}>See my public page</Link>
         </Button>
       </div>
