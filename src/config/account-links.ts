@@ -8,6 +8,7 @@ export const adminLinks: NavLink[] = [
   { href: "/dashboard/admin/bookings", label: "Bookings" },
   { href: "/dashboard/admin/payments", label: "Payments" },
   { href: "/dashboard/admin/departments", label: "Departments" },
+  { href: "/dashboard/admin/tickets", label: "Support" },
 ];
 
 const roleLinks: Record<UserRole, NavLink[]> = {

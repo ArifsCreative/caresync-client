@@ -13,7 +13,7 @@ export const metadata: Metadata = { title: "Admin dashboard" };
 export default async function AdminDashboardPage() {
   const user = await requireRole("admin");
   const overview = await fetchFromApi<Overview>("/admin/overview");
-  const { users, doctors, revenue, toReview, months, activeAppointments, topSpecialties } = overview;
+  const { users, doctors, revenue, toReview, months, activeAppointments, topSpecialties, openTickets } = overview;
 
   const tasks = [
     {
@@ -27,6 +27,12 @@ export default async function AdminDashboardPage() {
       text: toReview.count > 0 ? `${formatFee(toReview.amount)} to confirm or refund` : "Unclear payments appear here",
       href: toReview.count > 0 ? "/dashboard/admin/payments?status=review" : "/dashboard/admin/payments",
       action: "Open payments",
+    },
+    {
+      title: openTickets > 0 ? `${plural(openTickets, "ticket")} waiting for a reply` : "Every ticket has a reply",
+      text: "Messages from the contact form",
+      href: openTickets > 0 ? "/dashboard/admin/tickets?status=open" : "/dashboard/admin/tickets",
+      action: "Open support",
     },
   ];
 
@@ -45,9 +51,9 @@ export default async function AdminDashboardPage() {
         ]}
       />
 
-      <ul className="mt-6 grid gap-6 lg:grid-cols-2">
+      <ul className="mt-6 grid gap-6 lg:grid-cols-3">
         {tasks.map(({ title, text, href, action }) => (
-          <li key={href} className="flex flex-wrap items-center justify-between gap-4 rounded-lg border bg-card p-5">
+          <li key={href} className="flex flex-col items-start justify-between gap-4 rounded-lg border bg-card p-5">
             <div>
               <h2 className="text-lg font-semibold">{title}</h2>
               <p className="text-sm text-muted-foreground">{text}</p>

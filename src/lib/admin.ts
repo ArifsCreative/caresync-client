@@ -10,6 +10,7 @@ export interface Overview {
   toReview: { count: number; amount: number };
   months: { month: string; payments: number; revenue: number }[];
   activeAppointments: number;
+  openTickets: number;
   topSpecialties: { name: string; appointments: number; revenue: number }[];
 }
 
