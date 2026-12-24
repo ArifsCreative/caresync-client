@@ -14,7 +14,7 @@ This is a demo. Every doctor, clinic, review and figure is sample data.
 | --- | --- | --- |
 | Patient | `patient@caresync.com` | `Patient@1234` |
 | Doctor (operator) | `doctor@caresync.com` | `Doctor@1234` |
-| Admin | Sent with the submission | Sent with the submission |
+| Admin | `caresyncadmin@gmail.com` | Supplied with the submission |
 
 These accounts are open to everyone, so please do not enter anything private in them.
 
