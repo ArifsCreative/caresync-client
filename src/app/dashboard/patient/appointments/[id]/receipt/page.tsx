@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { InvoiceButton } from "@/components/visits/invoice-button";
 import { PaperPage } from "@/components/visits/paper-page";
 import { formatFee, formatMoment } from "@/lib/format";
 import { getOwnVisit } from "@/lib/own-visit";
@@ -17,7 +18,11 @@ export default async function ReceiptPage({ params }: PageProps<"/dashboard/pati
     ["Consultation fee", formatFee(visit.fee)],
   ];
   return (
-    <PaperPage title="Payment receipt" visit={visit}>
+    <PaperPage
+      title="Payment receipt"
+      visit={visit}
+      download={<InvoiceButton appointmentId={visit.id} size="lg" />}
+    >
       <dl className="divide-y">
         {rows.map(([term, detail]) => (
           <div key={term} className="flex flex-wrap justify-between gap-x-6 py-3">

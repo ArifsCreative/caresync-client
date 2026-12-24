@@ -3,6 +3,7 @@ import Link from "next/link";
 import { PageIntro } from "@/components/layout/page-intro";
 import { Button } from "@/components/ui/button";
 import { PaymentBadge } from "@/components/ui/payment-badge";
+import { InvoiceButton } from "@/components/visits/invoice-button";
 import type { PaymentRow } from "@/lib/appointments";
 import { formatFee, formatMoment } from "@/lib/format";
 import { fetchFromApi, requireRole } from "@/lib/session";
@@ -20,7 +21,7 @@ export default async function PaymentsPage() {
           {payments.map((payment) => (
             <li
               key={payment.transactionId}
-              className="grid gap-x-6 gap-y-3 p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_7rem_7.5rem_6.5rem] md:items-center"
+              className="grid gap-x-6 gap-y-3 p-4 sm:p-5 md:grid-cols-[minmax(0,1fr)_7rem_7.5rem_12.5rem] md:items-center"
             >
               <div className="min-w-0">
                 <p className="font-semibold wrap-anywhere">{payment.doctor}</p>
@@ -35,14 +36,23 @@ export default async function PaymentsPage() {
                 <PaymentBadge status={payment.status} />
               </div>
               {payment.status === "paid" && (
-                <Button asChild variant="outline" className="justify-self-start">
-                  <Link
-                    href={`/dashboard/patient/appointments/${payment.appointmentId}/receipt`}
-                    aria-label={`Receipt for ${payment.transactionId}`}
+                <div className="flex flex-wrap gap-2 md:justify-end">
+                  <InvoiceButton
+                    appointmentId={payment.appointmentId}
+                    variant="outline"
+                    aria-label={`Download invoice for ${payment.transactionId}`}
                   >
-                    Receipt
-                  </Link>
-                </Button>
+                    PDF
+                  </InvoiceButton>
+                  <Button asChild variant="ghost">
+                    <Link
+                      href={`/dashboard/patient/appointments/${payment.appointmentId}/receipt`}
+                      aria-label={`Receipt for ${payment.transactionId}`}
+                    >
+                      Receipt
+                    </Link>
+                  </Button>
+                </div>
               )}
             </li>
           ))}

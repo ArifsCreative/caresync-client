@@ -4,6 +4,7 @@ import { VisitSummary } from "@/components/booking/visit-summary";
 import { Rating } from "@/components/doctors/rating";
 import { PageIntro } from "@/components/layout/page-intro";
 import { Button } from "@/components/ui/button";
+import { InvoiceButton } from "@/components/visits/invoice-button";
 import { LiveRefresh } from "@/components/visits/live-refresh";
 import { PendingActions } from "@/components/visits/pending-actions";
 import { RecordView } from "@/components/visits/record-view";
@@ -60,9 +61,12 @@ export default async function VisitPage({ params }: PageProps<"/dashboard/patien
           />
           {visit.canPay && <PendingActions id={id} doctor={doctor.name} />}
           {visit.paymentStatus === "paid" && (
-            <Button asChild variant="outline">
-              <Link href={`${base}/receipt`}>Payment receipt</Link>
-            </Button>
+            <div className="flex flex-wrap gap-3">
+              <InvoiceButton appointmentId={id} variant="outline" />
+              <Button asChild variant="ghost">
+                <Link href={`${base}/receipt`}>Payment receipt</Link>
+              </Button>
+            </div>
           )}
         </div>
 
