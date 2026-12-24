@@ -27,7 +27,7 @@ export function Field({ label, error, hint, action, className, ...props }: Field
           aria-describedby={described}
           className={cn(
             "h-11 w-full rounded-md border border-input bg-card px-3 text-base text-card-foreground placeholder:text-muted-foreground",
-            "aria-invalid:border-destructive",
+            "read-only:border-dashed read-only:bg-transparent read-only:text-muted-foreground aria-invalid:border-destructive",
             action && "pr-12",
           )}
           {...props}

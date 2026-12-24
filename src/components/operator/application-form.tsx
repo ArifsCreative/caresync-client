@@ -8,7 +8,7 @@ import { ChoiceGroup } from "@/components/ui/choice-group";
 import { Field } from "@/components/ui/field";
 import { SelectField } from "@/components/ui/select-field";
 import { TextAreaField } from "@/components/ui/text-area-field";
-import { api, ApiError } from "@/lib/api";
+import { api } from "@/lib/api";
 import type { Clinic, Department } from "@/lib/doctors";
 import { type Application, languages } from "@/lib/practice";
 import { shrinkImage } from "@/lib/shrink-image";
@@ -22,13 +22,7 @@ interface ApplicationFormProps {
 }
 
 async function uploadLicence(file: File) {
-  let image: Blob;
-  try {
-    image = await shrinkImage(file);
-  } catch {
-    throw new ApiError("We could not open this image. Choose a JPG, PNG or WebP file.", 0);
-  }
-  await api("/operator/licence", { method: "PUT", body: image });
+  await api("/operator/licence", { method: "PUT", body: await shrinkImage(file) });
 }
 
 export function ApplicationForm({ departments, clinics, previous }: ApplicationFormProps) {
