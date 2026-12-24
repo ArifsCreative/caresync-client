@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { cache } from "react";
 import { Rating } from "@/components/doctors/rating";
+import { SaveButton } from "@/components/doctors/save-button";
 import { VerifiedBadge } from "@/components/doctors/verified-badge";
 import { WeekBoard } from "@/components/doctors/week-board";
 import { Avatar } from "@/components/ui/avatar";
@@ -57,6 +58,7 @@ export default async function DoctorPage({ params }: PageProps<"/doctors/[slug]"
             {doctor.verified && <VerifiedBadge />}
           </div>
         </div>
+        <SaveButton slug={doctor.slug} name={doctor.name} labelled className="self-start sm:ml-auto" />
       </header>
 
       <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_20rem]">

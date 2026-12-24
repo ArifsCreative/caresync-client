@@ -5,6 +5,7 @@ import type { DoctorCard } from "@/lib/doctors";
 import { formatDay, formatFee, formatTime, modeLabels, plural } from "@/lib/format";
 import { AvailabilityStrip } from "./availability-strip";
 import { Rating } from "./rating";
+import { SaveButton } from "./save-button";
 import { VerifiedBadge } from "./verified-badge";
 
 /** One line of the All Doctors board. Every strip shares the same hours, so days can be compared at a glance. */
@@ -32,6 +33,7 @@ export function DoctorRow({ doctor, today }: { doctor: DoctorCard; today: string
             {doctor.verified && <VerifiedBadge />}
           </div>
         </div>
+        <SaveButton slug={doctor.slug} name={doctor.name} className="-mt-2 -mr-2 ml-auto lg:mr-0" />
       </div>
 
       <div>

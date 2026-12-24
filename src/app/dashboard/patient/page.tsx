@@ -63,6 +63,9 @@ export default async function PatientDashboardPage() {
               <Link href="/dashboard/patient/payments">Payment history</Link>
             </Button>
             <Button asChild variant="outline">
+              <Link href="/dashboard/patient/saved">Saved specialists</Link>
+            </Button>
+            <Button asChild variant="outline">
               <Link href="/doctors">Find a specialist</Link>
             </Button>
           </div>

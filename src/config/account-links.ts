@@ -15,6 +15,7 @@ const roleLinks: Record<UserRole, NavLink[]> = {
   patient: [
     { href: "/dashboard/patient/appointments", label: "My Appointments" },
     { href: "/dashboard/patient/payments", label: "Payment History" },
+    { href: "/dashboard/patient/saved", label: "Saved Specialists" },
   ],
   operator: [
     { href: "/dashboard/operator/schedule", label: "My Slots" },

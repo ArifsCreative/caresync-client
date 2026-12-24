@@ -5,6 +5,7 @@ import type { DoctorCard as Doctor } from "@/lib/doctors";
 import { formatDay, formatFee, formatTime } from "@/lib/format";
 import { AvailabilityStrip } from "./availability-strip";
 import { Rating } from "./rating";
+import { SaveButton } from "./save-button";
 import { VerifiedBadge } from "./verified-badge";
 
 export function DoctorCard({ doctor, today }: { doctor: Doctor; today: string }) {
@@ -24,6 +25,7 @@ export function DoctorCard({ doctor, today }: { doctor: Doctor; today: string })
             {doctor.specialist}, {doctor.city}
           </p>
         </div>
+        <SaveButton slug={doctor.slug} name={doctor.name} className="-mt-2 -mr-2 ml-auto" />
       </div>
       <div className="mt-3 flex items-center gap-4">
         <Rating rating={doctor.rating} reviewCount={doctor.reviewCount} />

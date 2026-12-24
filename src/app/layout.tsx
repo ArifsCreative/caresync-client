@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import type { ReactNode } from "react";
 import { AuthProvider } from "@/components/auth/auth-provider";
+import { SavedProvider } from "@/components/doctors/saved-provider";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/layout/navbar";
 import { ThemeProvider } from "@/components/theme/theme-provider";
@@ -30,7 +31,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
             </a>
             <Navbar />
             <main id="main" className="flex-1">
-              {children}
+              <SavedProvider>{children}</SavedProvider>
             </main>
             <Footer />
             <Toaster />
