@@ -3,8 +3,10 @@ import Link from "next/link";
 import { ApplicationForm } from "@/components/operator/application-form";
 import { PageIntro } from "@/components/layout/page-intro";
 import { Button } from "@/components/ui/button";
+import { LiveRefresh } from "@/components/visits/live-refresh";
+import type { QueueVisit } from "@/lib/appointments";
 import { getClinics, getDepartments } from "@/lib/doctors";
-import { formatMoment } from "@/lib/format";
+import { formatMoment, plural } from "@/lib/format";
 import type { Application } from "@/lib/practice";
 import { fetchFromApi, requireRole } from "@/lib/session";
 
@@ -60,10 +62,18 @@ export default async function OperatorDashboardPage() {
     );
   }
 
+  const { visits } = await fetchFromApi<{ visits: QueueVisit[] }>("/operator/queue");
+  const waiting = visits.filter(({ status, attendance }) => status !== "completed" && attendance !== "missed").length;
+  const today = waiting > 0 ? `${plural(waiting, "patient")} to see today.` : "No patients are waiting today.";
+
   return (
-    <PageIntro title={title} description="Your profile is live. Open slots so patients can find a time with you.">
+    <PageIntro title={title} description={`${today} Open more slots so patients can find a time with you.`}>
+      <LiveRefresh />
       <div className="mt-8 flex flex-wrap gap-3">
         <Button asChild size="lg">
+          <Link href="/dashboard/operator/queue">Open my queue</Link>
+        </Button>
+        <Button asChild size="lg" variant="outline">
           <Link href="/dashboard/operator/schedule">Manage my slots</Link>
         </Button>
         <Button asChild size="lg" variant="outline">

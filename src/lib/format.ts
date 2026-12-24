@@ -42,6 +42,11 @@ export function formatDate(date: string) {
   return parts.format(new Date(`${date}T00:00:00Z`)).replace(",", "");
 }
 
+/** "26 December 2026" */
+export function formatLongDate(date: string) {
+  return new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${date}T00:00:00Z`));
+}
+
 /** "Today", "Tomorrow" or "Sat 26 Dec". */
 export function formatDay(date: string, today: string) {
   if (date === today) return "Today";
